@@ -7,12 +7,21 @@ import { Card, TechList, ViewMore } from './ui';
 // eslint-disable-next-line react-refresh/only-export-components
 export const projects = [
     {
+        slug: 'headroom',
+        summary: 'Go system that right-sizes Kubernetes memory, reclaiming 12% more than a VPA-style baseline at equal OOM risk.',
+        title: 'Headroom — Kubernetes Memory Right-Sizing',
+        description:
+            'Go system that right-sizes Kubernetes memory, made up of a CLI, a recommender controller, a scheduler plugin and a cgroup v2 node agent, rolled out shadow → canary → enforce with automatic rollback. One of 7 candidate policies was selected by replaying Google’s 2019 Borg trace; the winner models simultaneous memory spikes and reclaimed 12% more memory than a VPA-style baseline at equal modeled OOM risk on 3 held-out clusters. The node agent tunes memory.high from memory-pressure stats, turning 18 of 40 baseline OOM kills into slowdowns of at most +15% p99 latency; the other 22 had working sets larger than the node’s free memory.',
+        liveLink: 'https://headroom-systems-lab.vercel.app',
+        technologies: ['Go', 'Kubernetes', 'cgroup v2', 'Linux'],
+    },
+    {
         slug: 'arrakis',
-        summary: 'Real-time ETF signal platform: a C++/Kafka pipeline at 340K+ events/sec with a 1.30 net Sharpe ratio.',
+        summary: 'Real-time ETF signal platform: a C++/Kafka pipeline at 340K+ events/sec with a 1.30 out-of-sample Sharpe ratio.',
         title: 'Arrakis — Real-Time Market Signal Platform',
         award: '1st place — Ctrl-V Hackathon',
         description:
-            'Platform producing sector-specific ETF recommendations (buy, sell or hold) alongside a confidence level, achieving a 1.30 net Sharpe ratio after transaction costs. A C++20 Finnhub WebSocket to Kafka ingestion path (Boost.Beast) feeds a sector ETF signal engine sustaining 340K+ events/sec under synthetic load at 42ms p95 / 48ms p99, with duplicate and out-of-order trades handled through per-symbol watermarks, 5s lateness and 15-minute dedup, and an ML pipeline combining FinBERT with price data to predict next-day direction using XGBoost.',
+            'Platform producing sector-specific ETF recommendations (buy, sell or hold) alongside a confidence level, achieving a 1.30 Sharpe ratio in an 11-month out-of-sample backtest. A C++20 Finnhub WebSocket to Kafka ingestion path (Boost.Beast) feeds a sector ETF signal engine sustaining 340K+ events/sec under synthetic load at 42ms p95 / 48ms p99, with duplicate and out-of-order trades handled through per-symbol watermarks, 5s lateness and 15-minute dedup, and an ML pipeline combining FinBERT with price data to predict next-day direction using XGBoost.',
         liveLink: 'https://arrakis-ten.vercel.app/',
         technologies: ['C++20', 'Apache Kafka', 'Boost.Beast', 'Docker', 'FinBERT', 'XGBoost'],
     },

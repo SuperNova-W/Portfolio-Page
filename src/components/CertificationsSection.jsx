@@ -7,7 +7,6 @@ import { Card } from './ui';
 export const certifications = [
     { title: 'ASME ISHOW Global Accelerator Finalist — NeoTex', issuer: '$10K pre-seed grant' },
     { title: 'AWS Certified Cloud Practitioner', issuer: 'AWS' },
-    { title: 'AWS Certified Developer – Associate', issuer: 'AWS' },
     { title: '5x Hackathon Winner', issuer: 'See below' },
     { title: 'Presidential Scholarship', issuer: 'UMD' },
     { title: "Dean's List – All Semesters", issuer: 'UMD' },

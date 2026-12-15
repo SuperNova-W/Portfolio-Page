@@ -14,7 +14,7 @@ export const contacts = [
         text: 'linkedin.com/in/yashwant-ponnaganti',
         href: 'https://www.linkedin.com/in/yashwant-ponnaganti/',
     },
-    { label: 'GitHub', text: 'github.com/SuperNova-W', href: 'https://github.com/SuperNova-W' },
+    { label: 'GitHub', text: 'github.com/yashwant-creator', href: 'https://github.com/yashwant-creator' },
 ];
 
 const icons = { Email: HiOutlineMail, LinkedIn: FaLinkedin, GitHub: FaGithub };

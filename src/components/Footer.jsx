@@ -4,7 +4,7 @@ import { HiOutlineMail } from 'react-icons/hi';
 
 const socials = [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yashwant-ponnaganti/', Icon: FaLinkedin },
-    { label: 'GitHub', href: 'https://github.com/SuperNova-W', Icon: FaGithub },
+    { label: 'GitHub', href: 'https://github.com/yashwant-creator', Icon: FaGithub },
     { label: 'Email', href: 'mailto:yash.ponnaganti@gmail.com', Icon: HiOutlineMail },
 ];
 
