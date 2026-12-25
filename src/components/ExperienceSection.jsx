@@ -11,7 +11,7 @@ export const experiences = [
     {
         slug: 'app-dev-club',
         summary: 'Run a 30-student ML bootcamp and built internal tooling, a homelab and security fixes for the club platform.',
-        title: 'Executive Board Member & Director of Bootcamp',
+        title: 'Executive Board Member Shadow & Director of Bootcamp',
         company: 'App Dev Club LLC @ UMD',
         duration: 'Jan 2026 – Present',
         points: [
