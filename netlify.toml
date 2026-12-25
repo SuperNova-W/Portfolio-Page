@@ -21,3 +21,8 @@
   from = "/projects/*"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/homelab/*"
+  to = "/index.html"
+  status = 200

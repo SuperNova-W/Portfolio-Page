@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
+import { Link } from 'react-router-dom';
+import { Dot, Stat } from './homelab/parts';
 import { cn } from '../lib/cn';
+import { STATUS_URL, formatBytes, formatCount, formatUptime, has } from '../lib/homelab';
 
-const STATUS_URL = import.meta.env.VITE_STATUS_URL || 'https://yash-server.tailb73983.ts.net/status';
 const CACHE_KEY = 'homelab-status';
 const REFRESH_MS = 60_000;
 
@@ -60,63 +62,12 @@ const useHomelabStatus = () => {
     return state;
 };
 
-const formatUptime = (seconds) => {
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
-    return days ? `${days}d ${hours}h` : `${hours}h ${Math.floor((seconds % 3600) / 60)}m`;
-};
-
-/** 1.4 GB, 262 MB, 1.9 KB. Decimal units, like the disks are sold. */
-const formatBytes = (bytes) => {
-    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-    const power = bytes < 1 ? 0 : Math.min(Math.floor(Math.log10(bytes) / 3), units.length - 1);
-    const value = bytes / 1000 ** power;
-    return `${value.toFixed(value < 10 && power > 2 ? 1 : 0)} ${units[power]}`;
-};
-const formatCount = (value) =>
-    value.toLocaleString('en-US', { notation: value >= 10_000 ? 'compact' : 'standard', maximumFractionDigits: 1 });
-
-const Dot = ({ up }) => (
-    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-        {up && <span className="absolute inset-0 rounded-full bg-emerald-500/60 motion-safe:animate-ping" />}
-        <span className={cn('relative h-2 w-2 rounded-full', up ? 'bg-emerald-500' : 'bg-red-500')} />
-    </span>
-);
-
-/** Last 24 hours. Percentages use a fixed 0–100 scale; everything else scales from 0 to its own peak. */
-const Sparkline = ({ values, max }) => {
-    if (values.length < 2) return <p className="mt-3 flex h-8 items-end text-xs text-muted-foreground/70">Collecting history</p>;
-    const top = max ?? (Math.max(...values) || 1);
-    const points = values.map((v, i) => `${(i / (values.length - 1)) * 100},${39 - (v / top) * 38}`).join(' ');
-    return (
-        <svg
-            viewBox="0 0 100 40"
-            preserveAspectRatio="none"
-            className="mt-3 h-8 w-full text-muted-foreground"
-            aria-hidden="true"
-        >
-            <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-        </svg>
-    );
-};
-
-const Stat = ({ label, value, note, history, max }) => (
-    <div>
-        <p className="text-base text-foreground">{value}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{label}</p>
-        {note && <p className="mt-1 text-xs text-muted-foreground/70">{note}</p>}
-        {history && <Sparkline values={history} max={max} />}
-    </div>
-);
-
 const Group = ({ title, children }) => (
     <div className="border-t border-white/10 py-6 first:border-t-0 first:pt-0">
         <h3 className="mb-5 font-sans text-sm text-foreground/90">{title}</h3>
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4">{children}</div>
     </div>
 );
-
-const has = (value) => value !== null && value !== undefined;
 
 /** Everything about the machine itself. Newer numbers are skipped when an older cached reading lacks them. */
 const Machine = ({ host, platform = {} }) => (
@@ -199,7 +150,7 @@ const Service = ({ service, online }) => {
                 <h3 className="flex items-center gap-3 font-display text-sm font-bold tracking-tight md:text-base">
                     {online && <Dot up={up} />}
                     <span>
-                        {name}
+                        <Link to={`/homelab/projects/${encodeURIComponent(name)}`} className="underline-offset-4 hover:underline">{name}</Link>
                         {check && <span className="ml-2 font-sans text-xs font-medium text-muted-foreground">{check}</span>}
                     </span>
                 </h3>
@@ -256,6 +207,10 @@ const HomelabSection = () => {
                 </p>
                 {data && (
                     <div className={cn('mt-8 transition-opacity duration-500', !online && 'opacity-60')}>
+                        <p className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                            <Link to="/homelab" className="text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">Inside the computer →</Link>
+                            <Link to="/homelab/containers" className="text-foreground/80 underline-offset-4 hover:text-foreground hover:underline">Every container →</Link>
+                        </p>
                         <Machine host={data.host} platform={data.platform} />
                         <ul className="divide-y divide-white/10 border-t border-white/10">
                             {data.services.map((service) => (

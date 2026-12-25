@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import Preloader from '../components/Preloader';
 import SmoothScroll from '../components/SmoothScroll';
@@ -22,7 +22,13 @@ import { usePerfProfile } from '../hooks/usePerfProfile';
 
 function Home() {
     const { ready, reducedMotion } = usePerfProfile();
-    const terminalOpen = useLocation().pathname === '/terminal';
+    const { pathname, state } = useLocation();
+    const terminalOpen = pathname === '/terminal';
+
+    // Coming back from the homelab pages lands on the section you left from.
+    useEffect(() => {
+        if (state?.section) document.getElementById(state.section)?.scrollIntoView();
+    }, [state?.section]);
 
     return (
         <Preloader>
