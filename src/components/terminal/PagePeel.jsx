@@ -10,7 +10,7 @@ import { unlockKeys } from "../../lib/keyclick";
 
 /**
  * The bottom-left corner of the page peels up to show a terminal underneath.
- * Hover to lift it; drag (or flick) it far enough and the page tears away and
+ * Hover to lift it; click it, or drag (or flick) it far enough, and the page tears away and
  * the terminal opens. Ported from anhdtran-portfolio (MIT).
  */
 const HIDDEN_ROUTES = ["/terminal"];
@@ -145,6 +145,8 @@ function PagePeel({ hidden = false }) {
     down: false,
     grabDX: 0,
     grabDY: 0,
+    downX: 0,
+    downY: 0,
     pvx: 0,
     pvy: 0,
     lastPX: 0,
@@ -359,8 +361,8 @@ function PagePeel({ hidden = false }) {
       s.grabDX = s.px - lx;
       s.grabDY = s.py - ly;
       s.pvx = s.pvy = 0;
-      s.lastPX = lx;
-      s.lastPY = ly;
+      s.lastPX = s.downX = lx;
+      s.lastPY = s.downY = ly;
       s.lastPT = performance.now();
       if (hitRef.current) hitRef.current.style.cursor = "grabbing";
       kick();
@@ -415,7 +417,8 @@ function PagePeel({ hidden = false }) {
       const len = Math.max(dist, 1);
       const outward = (s.pvx * s.tx + s.pvy * s.ty) / len;
       const fresh = performance.now() - s.lastPT < 80;
-      if (dist >= commitDist2 || fresh && outward > 900 && dist > idleSize2 * 2) {
+      const isClick = e.type === "pointerup" && Math.hypot(s.lastPX - s.downX, s.lastPY - s.downY) < 6;
+      if (isClick || dist >= commitDist2 || fresh && outward > 900 && dist > idleSize2 * 2) {
         triggerExpand();
         return;
       }
@@ -689,7 +692,7 @@ function PagePeel({ hidden = false }) {
     onBlur={() => {
       if (sim.current.mode === "hover") setRest("idle");
     }}
-    aria-label="Open terminal (drag the corner or press Enter)"
+    aria-label="Open terminal (click or drag the corner, or press Enter)"
     role="button"
     tabIndex={0}
     className={`fixed bottom-0 left-0 touch-none select-none [-webkit-touch-callout:none] rounded-tr-2xl outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-red-400 ${expanding ? "z-[2051]" : "z-[1201]"}`}

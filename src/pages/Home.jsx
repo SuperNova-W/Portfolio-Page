@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
 
-import Preloader from '../components/Preloader';
+import Preloader, { usePreloader } from '../components/Preloader';
 import SmoothScroll from '../components/SmoothScroll';
 import AnimatedBackground from '../components/AnimatedBackground';
 import { useLocation } from 'react-router-dom';
 import TerminalOverlay from '../components/terminal/TerminalOverlay';
 import TerminalShortcut from '../components/terminal/TerminalShortcut';
+import PagePeel from '../components/terminal/PagePeel';
 import DetailOverlay from '../components/DetailOverlay';
 import Navigation from '../components/Navigation';
 import HeroSection from '../components/HeroSection';
@@ -34,6 +35,7 @@ function Home() {
         <Preloader>
             <SmoothScroll enabled={ready && !reducedMotion} />
             <TerminalShortcut />
+            <TerminalCorner />
             {terminalOpen && <TerminalOverlay />}
             <DetailOverlay />
             <AnimatedBackground />
@@ -52,6 +54,12 @@ function Home() {
             <Footer />
         </Preloader>
     );
+}
+
+/** The folded bottom-left corner that opens the terminal. Waits for the preloader. */
+function TerminalCorner() {
+    const { isLoading } = usePreloader();
+    return <PagePeel hidden={isLoading} />;
 }
 
 export default Home;

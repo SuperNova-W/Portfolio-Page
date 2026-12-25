@@ -11,7 +11,7 @@ const socials = [
 
 const Footer = () => {
     return (
-        <footer className="relative z-[1] flex w-full shrink-0 flex-col items-center gap-4 border-t border-border px-4 py-6 backdrop-blur-md sm:flex-row sm:justify-between md:px-6">
+        <footer className="relative z-[1] flex w-full shrink-0 flex-col items-center gap-4 border-t border-border px-4 py-6 backdrop-blur-md sm:flex-row sm:justify-between sm:pl-16 md:pr-6">
             <p className="flex items-center gap-2.5 text-xs text-muted-foreground">
                 <span className="relative flex h-2 w-2 shrink-0">
                     <span className="absolute inset-0 rounded-full bg-emerald-500/60" />
