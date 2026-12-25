@@ -3,24 +3,11 @@ import Section from './Section';
 import { Reveal } from './Reveal';
 import { Link } from 'react-router-dom';
 import { Card, DateTag, TechList, ViewMore } from './ui';
+import { cn } from '../lib/cn';
 
+// Newest first: ongoing roles, then by end date, then by start date.
 // eslint-disable-next-line react-refresh/only-export-components
 export const experiences = [
-    {
-        slug: 'grantuity',
-        summary: 'Cut p95 database latency 94% and built a Go ingestion service pulling from 22 grant data sources.',
-        title: 'Software Engineering Intern',
-        company: 'Grantuity — centralized platform for grant discovery outreach',
-        duration: 'May 2026 – Aug 2026',
-        points: [
-            'Improved form 990 (annual tax returns) retrieval performance by optimizing PostgreSQL queries across 338K records.',
-            'Used EXPLAIN ANALYZE to replace sequential scans with a B-tree index, cutting p95 database latency by 94%, from 1650ms to 99ms.',
-            'Built a Go ingestion service for 22 heterogeneous sources — a bounded 16-worker pool with per-source rate limiting, exponential backoff with jitter on 429/5xx, and idempotent upserts so failed jobs replay without duplicates.',
-            'Added 26 pytest integration tests and wired them into GitHub Actions for automated pre-merge checks.',
-            'Built Prometheus monitoring and Grafana dashboards tracking ingestion throughput, retries, queue depth, data-quality failures and DB latency.',
-        ],
-        technologies: ['Go', 'Python', 'PostgreSQL', 'pytest', 'GitHub Actions', 'Prometheus', 'Grafana'],
-    },
     {
         slug: 'app-dev-club',
         summary: 'Run a 30-student ML bootcamp and built internal tooling, a homelab and security fixes for the club platform.',
@@ -36,6 +23,21 @@ export const experiences = [
         ],
         technologies: ['Dagster', 'Docker', 'Nx', 'Gitea', 'S3', 'Application Security', 'Regression Testing'],
         link: { label: 'See demo', url: 'https://appdevclub.com/' },
+    },
+    {
+        slug: 'grantuity',
+        summary: 'Cut p95 database latency 94% and built a Go ingestion service pulling from 22 grant data sources.',
+        title: 'Software Engineering Intern',
+        company: 'Grantuity — centralized platform for grant discovery outreach',
+        duration: 'May 2026 – Aug 2026',
+        points: [
+            'Improved form 990 (annual tax returns) retrieval performance by optimizing PostgreSQL queries across 338K records.',
+            'Used EXPLAIN ANALYZE to replace sequential scans with a B-tree index, cutting p95 database latency by 94%, from 1650ms to 99ms.',
+            'Built a Go ingestion service for 22 heterogeneous sources — a bounded 16-worker pool with per-source rate limiting, exponential backoff with jitter on 429/5xx, and idempotent upserts so failed jobs replay without duplicates.',
+            'Added 26 pytest integration tests and wired them into GitHub Actions for automated pre-merge checks.',
+            'Built Prometheus monitoring and Grafana dashboards tracking ingestion throughput, retries, queue depth, data-quality failures and DB latency.',
+        ],
+        technologies: ['Go', 'Python', 'PostgreSQL', 'pytest', 'GitHub Actions', 'Prometheus', 'Grafana'],
     },
     {
         slug: 'mitsubishi-electric',
@@ -127,32 +129,54 @@ export const shortCompany = (company) => company.split(' — ')[0];
 const ExperienceSection = () => {
     return (
         <Section id="experience" title="Experience" keyboard="aside">
-            <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-2 md:px-8">
-                {experiences.map((exp, index) => (
-                    <Reveal as="li" key={exp.slug} delay={(index % 2) * 0.06} className="flex">
-                        <Link
-                            to={`/experience/${exp.slug}`}
-                            state={{ fromSite: true }}
-                            className="flex w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
-                        >
-                            <Card className="flex w-full flex-col p-5 md:p-6">
-                                <div className="flex items-start justify-between gap-4">
-                                    <div className="min-w-0 space-y-1">
-                                        <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-lg">
-                                            {exp.title}
-                                        </h3>
-                                        <p className="text-sm font-medium text-muted-foreground">{shortCompany(exp.company)}</p>
-                                    </div>
-                                    <DateTag>{exp.duration}</DateTag>
-                                </div>
-                                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
-                                <TechList items={exp.technologies} limit={4} className="mt-5" />
-                                <ViewMore label="View details" />
-                            </Card>
-                        </Link>
-                    </Reveal>
-                ))}
-            </ul>
+            <ol className="mx-auto w-full max-w-4xl px-4 md:px-8">
+                {experiences.map((exp, index) => {
+                    const ongoing = exp.duration.endsWith('Present');
+                    const last = index === experiences.length - 1;
+                    return (
+                        <li key={exp.slug} className={cn('relative pl-8 md:pl-12', !last && 'pb-6 md:pb-8')}>
+                            {/* Rail: each entry draws the line from its own dot down to the next one. */}
+                            {!last && (
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute -bottom-8 left-[7px] top-8 w-px bg-foreground/25 md:-bottom-9 md:left-[11px] md:top-9"
+                                />
+                            )}
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    'absolute left-0 top-6 h-[15px] w-[15px] rounded-full border-2 border-foreground md:left-1 md:top-7',
+                                    ongoing ? 'bg-foreground ring-4 ring-foreground/20' : 'bg-background'
+                                )}
+                            />
+                            <Reveal>
+                                <Link
+                                    to={`/experience/${exp.slug}`}
+                                    state={{ fromSite: true }}
+                                    className="flex w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+                                >
+                                    <Card className="flex w-full flex-col p-5 md:p-6">
+                                        <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
+                                            <div className="min-w-0 space-y-1">
+                                                <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-lg">
+                                                    {exp.title}
+                                                </h3>
+                                                <p className="text-sm font-medium text-muted-foreground">
+                                                    {shortCompany(exp.company)}
+                                                </p>
+                                            </div>
+                                            <DateTag>{exp.duration}</DateTag>
+                                        </div>
+                                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
+                                        <TechList items={exp.technologies} limit={4} className="mt-5" />
+                                        <ViewMore label="View details" />
+                                    </Card>
+                                </Link>
+                            </Reveal>
+                        </li>
+                    );
+                })}
+            </ol>
         </Section>
     );
 };
