@@ -2,7 +2,7 @@ import React from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
 import { Link } from 'react-router-dom';
-import { Card, TechList, ViewMore } from './ui';
+import { Card, TechList } from './ui';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const projects = [
@@ -78,8 +78,8 @@ export const projects = [
 
 const ProjectsSection = () => {
     return (
-        <Section id="projects" title="Projects" keyboard="projects">
-            <ul className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-4 md:grid-cols-2 lg:grid-cols-3">
+        <Section id="projects" title="Projects" keyboard="aside">
+            <ul className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-4 px-6 md:grid-cols-2 md:px-8">
                 {projects.map((project, index) => {
                     const [name, tagline] = project.title.split(' — ');
                     return (
@@ -89,28 +89,20 @@ const ProjectsSection = () => {
                                 state={{ fromSite: true }}
                                 className="flex w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
                             >
-                                <Card className="relative flex w-full flex-col overflow-hidden p-6 ring-1 ring-white/5">
-                                    <span
-                                        aria-hidden="true"
-                                        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-white/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                                    />
+                                <Card className="relative flex w-full flex-col overflow-hidden p-6">
                                     <div className="flex items-baseline gap-3">
-                                        <span className="font-display text-sm text-muted-foreground">
-                                            {String(index + 1).padStart(2, '0')}
-                                        </span>
                                         <h3 className="font-display text-lg font-bold leading-snug tracking-tight transition-colors group-hover:text-white">
                                             {name}
                                         </h3>
                                     </div>
                                     {tagline && <p className="mt-1 text-sm text-muted-foreground">{tagline}</p>}
                                     {project.award && (
-                                        <p className="mt-3 w-fit rounded-lg bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+                                        <p className="mt-3 text-xs text-foreground">
                                             {project.award.split(' · ')[0]}
                                         </p>
                                     )}
                                     <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
                                     <TechList items={project.technologies} limit={4} className="mt-5" />
-                                    <ViewMore label="View project" />
                                 </Card>
                             </Link>
                         </Reveal>

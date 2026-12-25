@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
-import { Card, DateTag } from './ui';
+import { DateTag } from './ui';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const education = [
@@ -48,68 +48,38 @@ export const education = [
     },
 ];
 
-const Stat = ({ value, label }) => (
-    <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors group-hover:border-white/15">
-        <p className="font-display text-base font-bold leading-tight text-foreground md:text-lg">{value}</p>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-    </div>
-);
-
-const CourseGroup = ({ group, items }) => (
-    <div className="grid gap-3 md:grid-cols-[12rem_1fr] md:gap-6">
-        <h4 className="pt-1 font-sans text-sm font-medium text-foreground/90">{group}</h4>
-        <ul className="flex flex-wrap gap-2">
-            {items.map((course) => (
-                <li
-                    key={course}
-                    className="rounded-md bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground transition-colors group-hover:text-foreground/85"
-                >
-                    {course}
-                </li>
+const EducationSection = () => (
+    <Section id="education" title="Education" keyboard="aside">
+        <div className="mx-auto w-full max-w-4xl px-6 md:px-8">
+            {education.map((edu) => (
+                <Reveal key={`${edu.school}-${edu.duration}`}>
+                    <div className="flex flex-col justify-between gap-2 md:flex-row md:items-baseline md:gap-6">
+                        <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-lg">{edu.degree}</h3>
+                        <DateTag>{edu.duration}</DateTag>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        {edu.school} · {edu.location}
+                    </p>
+                    <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+                        {edu.stats.map((stat) => (
+                            <div key={stat.label} className="flex flex-col-reverse justify-end">
+                                <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
+                                <dd className="text-base text-foreground">{stat.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    <div className="mt-8 space-y-4 border-t border-white/10 pt-8">
+                        {edu.coursework.map((g) => (
+                            <div key={g.group} className="grid gap-1 md:grid-cols-[12rem_1fr] md:gap-6">
+                                <h4 className="font-sans text-sm text-foreground/90">{g.group}</h4>
+                                <p className="text-sm leading-relaxed text-muted-foreground">{g.items.join(', ')}</p>
+                            </div>
+                        ))}
+                    </div>
+                </Reveal>
             ))}
-        </ul>
-    </div>
+        </div>
+    </Section>
 );
-
-const EducationSection = () => {
-    return (
-        <Section id="education" title="Education" keyboard="aside">
-            <div className="mx-auto w-full max-w-4xl px-4 md:px-8">
-                {education.map((edu, index) => (
-                    <Reveal key={`${edu.school}-${edu.duration}`} delay={index * 0.1}>
-                        <Card className="p-6 md:p-10">
-                            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
-                                <div className="space-y-2">
-                                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                                        {edu.school} · {edu.location}
-                                    </p>
-                                    <h3 className="font-display text-xl font-bold leading-snug tracking-tight md:text-2xl">
-                                        {edu.degree}
-                                    </h3>
-                                </div>
-                                <DateTag>{edu.duration}</DateTag>
-                            </div>
-
-                            <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-                                {edu.stats.map((stat) => (
-                                    <Stat key={stat.label} {...stat} />
-                                ))}
-                            </div>
-
-                            <div className="mt-10 border-t border-white/10 pt-8">
-                                <h4 className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Relevant coursework</h4>
-                                <div className="mt-6 space-y-6">
-                                    {edu.coursework.map((g) => (
-                                        <CourseGroup key={g.group} {...g} />
-                                    ))}
-                                </div>
-                            </div>
-                        </Card>
-                    </Reveal>
-                ))}
-            </div>
-        </Section>
-    );
-};
 
 export default EducationSection;

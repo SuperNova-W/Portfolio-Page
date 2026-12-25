@@ -3,7 +3,6 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 import profilePicture from '../assets/profilePicture.jpeg';
 import { BlurIn, BoxReveal } from './Reveal';
-import ScrollDownIcon from './ScrollDownIcon';
 import { usePreloader } from './Preloader';
 import { cn } from '../lib/cn';
 
@@ -12,8 +11,7 @@ const GREETING = "Hi, I'm Yashwant Ponnaganti";
 const SUMMARY =
     'CS & Applied Math at UMD. I build backend systems, data pipelines and ML that run fast in production.';
 
-const CREDENTIALS =
-    "BS Computer Science (Honors, ML Track) & Applied Mathematics · Expected Spring 2028 · GPA 3.92 · FIRE Honors · Presidential Scholarship · Dean's List · 5x Hackathon Winner · 2x IEEE Publications";
+const CREDENTIALS = 'GPA 3.92 · 5x Hackathon Winner · 2x IEEE Publications';
 
 // "Hi, I'm" sits above the name, which is set huge across two lines.
 const [HELLO_A, HELLO_B, ...NAME] = GREETING.split(' ');
@@ -25,7 +23,7 @@ const socials = [
 ];
 
 const iconButton =
-    'inline-flex h-11 w-11 items-center justify-center rounded-md border border-input bg-background/40 backdrop-blur-sm transition-colors hover:bg-accent';
+    'inline-flex h-11 w-8 items-center justify-start text-zinc-400 transition-colors hover:text-foreground';
 
 const HeroSection = () => {
     const { isLoading } = usePreloader();
@@ -48,9 +46,6 @@ const HeroSection = () => {
                                         src={profilePicture}
                                         alt="Yashwant Ponnaganti"
                                     />
-                                    <h2 className="font-sans text-sm tracking-[0.2em] text-zinc-400">
-                                        About
-                                    </h2>
                                 </div>
                             </BlurIn>
                             <h1 aria-label={GREETING}>
@@ -78,17 +73,7 @@ const HeroSection = () => {
                                 <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">{SUMMARY}</p>
                             </BlurIn>
                             <BlurIn delay={1.4}>
-                                <p className="mt-4 flex max-w-xl flex-wrap gap-2 text-xs text-zinc-400">
-                                    {CREDENTIALS.split(' · ').map((item, index) => (
-                                        <span
-                                            key={item}
-                                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-sm"
-                                        >
-                                            {item}
-                                            <span className="sr-only">{index < CREDENTIALS.split(' · ').length - 1 ? ' · ' : ''}</span>
-                                        </span>
-                                    ))}
-                                </p>
+                                <p className="mt-4 text-sm text-zinc-500">{CREDENTIALS}</p>
                             </BlurIn>
                             <div className="mt-8 flex gap-3">
                                 {socials.map(({ label, href, Icon }, index) => (
@@ -110,9 +95,6 @@ const HeroSection = () => {
                     )}
                 </div>
                 <div className="hidden md:block" />
-            </div>
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
-                <ScrollDownIcon />
             </div>
         </section>
     );

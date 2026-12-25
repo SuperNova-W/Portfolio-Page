@@ -2,7 +2,7 @@ import React from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
 import { Link } from 'react-router-dom';
-import { Card, DateTag, TechList, ViewMore } from './ui';
+import { DateTag, TechList } from './ui';
 import { cn } from '../lib/cn';
 
 // Newest first: ongoing roles, then by end date, then by start date.
@@ -129,24 +129,24 @@ export const shortCompany = (company) => company.split(' — ')[0];
 const ExperienceSection = () => {
     return (
         <Section id="experience" title="Experience" keyboard="aside">
-            <ol className="mx-auto w-full max-w-4xl px-4 md:px-8">
+            <ol className="mx-auto w-full max-w-4xl px-6 md:px-8">
                 {experiences.map((exp, index) => {
                     const ongoing = exp.duration.endsWith('Present');
                     const last = index === experiences.length - 1;
                     return (
-                        <li key={exp.slug} className={cn('relative pl-8 md:pl-12', !last && 'pb-6 md:pb-8')}>
+                        <li key={exp.slug} className={cn('relative pl-8 md:pl-12', !last && 'pb-10 md:pb-12')}>
                             {/* Rail: each entry draws the line from its own dot down to the next one. */}
                             {!last && (
                                 <span
                                     aria-hidden="true"
-                                    className="absolute -bottom-8 left-[7px] top-8 w-px bg-foreground/25 md:-bottom-9 md:left-[11px] md:top-9"
+                                    className="absolute -bottom-2 left-[5px] top-3 w-px bg-white/15"
                                 />
                             )}
                             <span
                                 aria-hidden="true"
                                 className={cn(
-                                    'absolute left-0 top-6 h-[15px] w-[15px] rounded-full border-2 border-foreground md:left-1 md:top-7',
-                                    ongoing ? 'bg-foreground ring-4 ring-foreground/20' : 'bg-background'
+                                    'absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full border',
+                                    ongoing ? 'border-foreground bg-foreground' : 'border-zinc-500 bg-background'
                                 )}
                             />
                             <Reveal>
@@ -155,10 +155,10 @@ const ExperienceSection = () => {
                                     state={{ fromSite: true }}
                                     className="flex w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
                                 >
-                                    <Card className="flex w-full flex-col p-5 md:p-6">
+                                    <div className="pointer-events-auto group flex w-full flex-col">
                                         <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
                                             <div className="min-w-0 space-y-1">
-                                                <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-lg">
+                                                <h3 className="font-display text-base font-bold leading-snug tracking-tight underline-offset-4 group-hover:underline md:text-base">
                                                     {exp.title}
                                                 </h3>
                                                 <p className="text-sm font-medium text-muted-foreground">
@@ -167,10 +167,9 @@ const ExperienceSection = () => {
                                             </div>
                                             <DateTag>{exp.duration}</DateTag>
                                         </div>
-                                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
-                                        <TechList items={exp.technologies} limit={4} className="mt-5" />
-                                        <ViewMore label="View details" />
-                                    </Card>
+                                        <p className="mt-3 text-sm leading-relaxed text-foreground/80">{exp.summary}</p>
+                                        <TechList items={exp.technologies} limit={4} className="mt-3" />
+                                    </div>
                                 </Link>
                             </Reveal>
                         </li>

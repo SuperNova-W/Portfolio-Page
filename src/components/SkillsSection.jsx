@@ -1,7 +1,5 @@
 import React from 'react';
 import Section from './Section';
-import { Reveal } from './Reveal';
-import { Card, TechList } from './ui';
 import { useSceneStatus } from '../lib/scene-health';
 
 // Also drives the 3D keyboard (see data/keyboardSkills.js).
@@ -61,16 +59,14 @@ const SkillsSection = () => {
         <Section id="skills" title="Skills" keyboard="skills" headerClassName={keyboard ? 'sticky top-[70px] z-[1]' : undefined}>
             {/* Room for the 3D keyboard, which settles centre-screen here. */}
             {keyboard && <div aria-hidden="true" className="pointer-events-none h-[70vh] md:h-[110vh]" />}
-            <div data-keyboard="aside" className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-2 md:px-8">
-                {skills.map((skill, index) => (
-                    <Reveal key={skill.label} delay={(index % 2) * 0.08} className="flex">
-                        <Card className="w-full p-6">
-                            <h3 className="font-sans text-sm tracking-wide text-muted-foreground">{skill.label}</h3>
-                            <TechList items={skill.items} className="mt-4" />
-                        </Card>
-                    </Reveal>
+            <dl data-keyboard="aside" className="mx-auto w-full max-w-4xl divide-y divide-white/10 px-6 md:px-8">
+                {skills.map((skill) => (
+                    <div key={skill.label} className="grid gap-1 py-5 md:grid-cols-[12rem_1fr] md:gap-6">
+                        <dt className="text-sm text-foreground/90">{skill.label}</dt>
+                        <dd className="text-sm leading-relaxed text-muted-foreground">{skill.items.join(', ')}</dd>
+                    </div>
                 ))}
-            </div>
+            </dl>
         </Section>
     );
 };

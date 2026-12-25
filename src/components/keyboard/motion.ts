@@ -3,8 +3,7 @@ import { Euler, Quaternion } from "three";
 import type { ChibiSceneApi, Vec3 } from "@chibi3d/runtime";
 import type { KeyboardScene } from "./scene";
 
-// "aside" parks a small, slowly turning keyboard in the bottom-right margin
-// while long reading sections are on screen (or tucks it away on narrow ones).
+// "aside" tucks the keyboard away while reading sections are on screen.
 export type KeyboardSection = "hero" | "skills" | "projects" | "contact" | "aside";
 // Sections opt in with data-keyboard="hero|skills|projects|contact"; the last
 // one whose top has crossed the middle of the viewport decides the pose.
@@ -65,11 +64,10 @@ export function createKeyboardMotion(
     const mobile = window.innerWidth < 768;
     const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const roomy = window.innerWidth >= 1180;
     // Phones have no room beside the long intro, so the keyboard waits for Skills.
     const aside = section === "aside" || (mobile && section === "hero");
     const halfWidth = 5.125 * window.innerWidth / window.innerHeight;
-    const size = aside ? (roomy ? 0.36 : 0.001) : fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 1.1 : 0.85) : 0.95);
+    const size = aside ? 0.001 : fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 1.1 : 0.85) : 0.95);
     const right = aside ? halfWidth - 2.3 : !mobile && section === "hero" ? 2.5 : !mobile && section === "contact" ? 3.8 : 0;
     const up = aside ? -2.9 : mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : section === "skills" ? -0.6 : 0;
     return {

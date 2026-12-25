@@ -1,7 +1,6 @@
 import React from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
-import { Card } from './ui';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const publications = [
@@ -37,13 +36,13 @@ export const publications = [
 const PublicationsSection = () => {
     return (
         <Section id="publications" title="Publications" keyboard="aside">
-            <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 md:px-8">
+            <div className="mx-auto flex w-full max-w-4xl flex-col divide-y divide-white/10 px-6 md:px-8">
                 {publications.map((publication, index) => (
                     <Reveal key={publication.title} delay={index * 0.08}>
-                        <Card className="p-6 md:p-8">
+                        <div className="py-7">
                             <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                                 <div className="space-y-2">
-                                    <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-lg">
+                                    <h3 className="font-display text-base font-bold leading-snug tracking-tight md:text-base">
                                         {publication.link ? (
                                             <a
                                                 className="underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-white"
@@ -61,14 +60,14 @@ const PublicationsSection = () => {
                                         {`${publication.authors} — ${publication.venue}`}
                                     </p>
                                 </div>
-                                <span className="w-fit shrink-0 rounded-full border border-border px-3 py-0.5 text-xs tracking-widest text-muted-foreground">
+                                <span className="shrink-0 text-xs text-muted-foreground">
                                     {publication.year}
                                 </span>
                             </div>
-                            <ul className="mt-5">
-                                <li className="text-base leading-relaxed text-muted-foreground">{publication.description}</li>
+                            <ul className="mt-3">
+                                <li className="text-sm leading-relaxed text-muted-foreground">{publication.description}</li>
                             </ul>
-                        </Card>
+                        </div>
                     </Reveal>
                 ))}
             </div>

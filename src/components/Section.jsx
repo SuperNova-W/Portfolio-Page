@@ -15,18 +15,15 @@ const Section = ({ id, title, keyboard, className, headerClassName, children }) 
     const { scrollYProgress: leave } = useScroll({ target: ref, offset: ['end 0.45', 'end start'] });
     const opacityIn = useTransform(enter, [0, 1], [0, 1]);
     const opacityOut = useTransform(leave, [0, 1], [1, 0]);
-    const scaleIn = useTransform(enter, [0, 1], [0.85, 1]);
-    const scaleOut = useTransform(leave, [0, 1], [1, 0.85]);
     const opacity = useTransform(() => Math.min(opacityIn.get(), opacityOut.get()));
-    const scale = useTransform(() => Math.min(scaleIn.get(), scaleOut.get()));
 
     return (
-        <section id={id} ref={ref} data-keyboard={keyboard} className={cn('relative scroll-mt-20 py-20 md:py-28', className)}>
-            <motion.div style={reduce ? undefined : { opacity, scale }} className="h-full w-full">
+        <section id={id} ref={ref} data-keyboard={keyboard} className={cn('relative scroll-mt-20 py-14 md:py-20', className)}>
+            <motion.div style={reduce ? undefined : { opacity }} className="h-full w-full">
                 {title && (
-                    <a href={`#${id}`} className={cn('mb-12 block md:mb-20', headerClassName)}>
+                    <a href={`#${id}`} className={cn('mx-auto mb-8 block w-full max-w-4xl px-6 md:mb-10 md:px-8', headerClassName)}>
                         <BoxReveal width="100%">
-                            <h2 className="text-center text-4xl font-bold text-foreground md:text-7xl">{title}</h2>
+                            <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-4xl">{title}</h2>
                         </BoxReveal>
                     </a>
                 )}

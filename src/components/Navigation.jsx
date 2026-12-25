@@ -7,6 +7,7 @@ const links = [
     { href: '#education', label: 'Education' },
     { href: '#experience', label: 'Experience' },
     { href: '#projects', label: 'Projects' },
+    { href: '#homelab', label: 'Homelab' },
     { href: '#skills', label: 'Skills' },
     { href: '#publications', label: 'Publications' },
     { href: '#awards', label: 'Awards' },

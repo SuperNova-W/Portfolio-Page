@@ -21,10 +21,10 @@ const icons = { Email: HiOutlineMail, LinkedIn: FaLinkedin, GitHub: FaGithub };
 
 const ContactSection = () => {
     return (
-        <Section id="contact" title="Contact" keyboard="contact" className="min-h-screen">
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 px-4 md:grid-cols-2">
+        <Section id="contact" title="Contact" keyboard="aside">
+            <div className="mx-auto grid w-full max-w-4xl grid-cols-1 px-6 md:px-8">
                 <Reveal>
-                    <Card className="p-6 md:p-8">
+                    <div>
                         <ul className="flex flex-col divide-y divide-border">
                             {contacts.map((contact) => {
                                 const Icon = icons[contact.label];
@@ -36,14 +36,14 @@ const ContactSection = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >
-                                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-input bg-background/40">
+                                            <span className="flex w-6 shrink-0 items-center text-muted-foreground">
                                                 <Icon size={20} />
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block text-sm text-muted-foreground">
                                                     {contact.label}
                                                 </span>
-                                                <span className="block break-words text-base text-foreground md:text-lg">
+                                                <span className="block break-words text-base text-foreground ">
                                                     {contact.text}
                                                 </span>
                                             </span>
@@ -53,7 +53,7 @@ const ContactSection = () => {
                                 );
                             })}
                         </ul>
-                    </Card>
+                    </div>
                 </Reveal>
             </div>
         </Section>
