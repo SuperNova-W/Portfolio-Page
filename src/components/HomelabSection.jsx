@@ -1,16 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import Section from './Section';
 import { Reveal } from './Reveal';
-import { Card } from './ui';
 import { cn } from '../lib/cn';
 
 const STATUS_URL = import.meta.env.VITE_STATUS_URL || 'https://yash-server.tailb73983.ts.net/status';
 const CACHE_KEY = 'homelab-status';
 const REFRESH_MS = 60_000;
 
+// What each check covers, where the service name alone would overstate it.
+const CHECK_SCOPE = { Arrakis: 'web UI only' };
+
+/** Guards the page against a stale cache or an error page served as JSON. */
+const isStatus = (data) =>
+    Boolean(data?.host) &&
+    ['cpu', 'memory', 'disk'].every((key) => Array.isArray(data.host[key]?.history)) &&
+    Array.isArray(data.services) &&
+    data.services.every((service) => Array.isArray(service.days));
+
 const readCache = () => {
     try {
-        return JSON.parse(localStorage.getItem(CACHE_KEY));
+        const data = JSON.parse(localStorage.getItem(CACHE_KEY));
+        return isStatus(data) ? data : null;
     } catch {
         return null;
     }
@@ -28,6 +38,7 @@ const useHomelabStatus = () => {
                 const response = await fetch(STATUS_URL, { signal: AbortSignal.timeout(8000) });
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
+                if (!isStatus(data)) throw new Error('Unexpected status response');
                 if (cancelled) return;
                 setState({ data, online: true });
                 try {
@@ -67,56 +78,84 @@ const Dot = ({ up }) => (
 
 /** 0–100% line over the last 24 hours. */
 const Sparkline = ({ values }) => {
-    if (values.length < 2) return <div className="mt-4 h-10" />;
+    if (values.length < 2) return <p className="mt-3 flex h-8 items-end text-xs text-muted-foreground/70">Collecting history</p>;
     const points = values.map((v, i) => `${(i / (values.length - 1)) * 100},${39 - (v / 100) * 38}`).join(' ');
     return (
-        <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="mt-4 h-10 w-full" aria-hidden="true">
+        <svg
+            viewBox="0 0 100 40"
+            preserveAspectRatio="none"
+            className="mt-3 h-8 w-full text-muted-foreground"
+            aria-hidden="true"
+        >
             <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
     );
 };
 
 const Stat = ({ label, value, history }) => (
-    <Card className="p-5 ring-1 ring-white/5">
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <p className="mt-1 font-display text-2xl font-bold">{value}</p>
+    <div>
+        <p className="text-base text-foreground">{value}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{label}</p>
         {history && <Sparkline values={history} />}
-    </Card>
+    </div>
 );
 
 const dayColor = (percent) => {
     if (percent === null) return 'bg-white/10';
-    if (percent >= 99) return 'bg-emerald-500';
-    return percent >= 95 ? 'bg-amber-500' : 'bg-red-500';
+    if (percent >= 99) return 'bg-emerald-500/70';
+    return percent >= 95 ? 'bg-amber-500/80' : 'bg-red-500/80';
 };
 
-const Service = ({ service, online }) => (
-    <Card className="p-5 ring-1 ring-white/5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-3 font-display text-lg font-bold">
-                {online && <Dot up={service.up} />}
-                {service.name}
-            </h3>
-            <p className="text-xs text-muted-foreground">
-                {online && (service.up ? `Operational · ${service.latencyMs} ms local check` : 'Down')}
-                {service.uptimePercent !== null && ` · ${service.uptimePercent}% uptime`}
+const dayLabel = (daysAgo) => {
+    if (daysAgo === 0) return 'Today';
+    return daysAgo === 1 ? 'Yesterday' : `${daysAgo} days ago`;
+};
+
+const Service = ({ service, online }) => {
+    const { name, up, latencyMs, uptimePercent, days } = service;
+    const scope = CHECK_SCOPE[name];
+    // Current state is only known while the server answers; history is shown either way.
+    const details = [
+        online && (up ? 'Operational' : 'Down'),
+        online && up && latencyMs != null && `${latencyMs} ms local health check`,
+        uptimePercent == null ? 'No uptime data yet' : `${uptimePercent}% uptime`,
+    ].filter(Boolean);
+    const recorded = days.filter((percent) => percent !== null);
+    const summary = recorded.length
+        ? `${recorded.length} days recorded, ${recorded.filter((percent) => percent < 99).length} below 99%`
+        : 'no data yet';
+
+    return (
+        <li className="py-6">
+            <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
+                <h3 className="flex items-center gap-3 font-display text-sm font-bold tracking-tight md:text-base">
+                    {online && <Dot up={up} />}
+                    <span>
+                        {name}
+                        {scope && <span className="ml-2 font-sans text-xs font-medium text-muted-foreground">{scope}</span>}
+                    </span>
+                </h3>
+                <p className="text-xs text-muted-foreground">{details.join(' · ')}</p>
+            </div>
+            <div className="mt-4 flex h-6 gap-px" role="img" aria-label={`Daily uptime for ${name}, last ${days.length} days: ${summary}`}>
+                {days.map((percent, index) => (
+                    <span
+                        key={index}
+                        className={cn('flex-1 rounded-[1px]', dayColor(percent))}
+                        title={`${dayLabel(days.length - 1 - index)}: ${percent === null ? 'no data' : `${percent}%`}`}
+                    />
+                ))}
+            </div>
+            <p className="mt-2 flex justify-between text-xs text-muted-foreground/70">
+                <span>Last {days.length} days</span>
+                <span>Today</span>
             </p>
-        </div>
-        <div className="mt-4 flex h-8 gap-px" role="img" aria-label={`Daily uptime for ${service.name}, last 90 days`}>
-            {service.days.map((percent, index) => (
-                <span
-                    key={index}
-                    className={cn('flex-1 rounded-sm', dayColor(percent))}
-                    title={`${service.days.length - 1 - index} days ago: ${percent === null ? 'no data' : `${percent}%`}`}
-                />
-            ))}
-        </div>
-        <p className="mt-2 flex justify-between text-xs text-muted-foreground">
-            <span>90 days ago</span>
-            <span>Today</span>
-        </p>
-    </Card>
-);
+        </li>
+    );
+};
+
+const formatSeen = (seconds) =>
+    new Date(seconds * 1000).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 const HomelabSection = () => {
     const { data, online } = useHomelabStatus();
@@ -124,32 +163,32 @@ const HomelabSection = () => {
     let headline = 'Connecting to my homelab…';
     if (online) headline = 'Live from the server under my desk';
     else if (online === false) {
-        headline = data
-            ? `Homelab offline · last seen ${new Date(data.updatedAt * 1000).toLocaleString()}`
-            : 'Homelab offline right now';
+        headline = data ? `Homelab offline · last seen ${formatSeen(data.updatedAt)}` : 'Homelab offline right now';
     }
 
     return (
-        <Section id="homelab" title="Homelab" keyboard="projects">
-            <Reveal className="mx-auto w-full max-w-5xl px-4">
-                <p className="flex items-center justify-center gap-3 text-center text-sm text-muted-foreground" aria-live="polite">
+        <Section id="homelab" title="Homelab" keyboard="aside">
+            <Reveal className="mx-auto w-full max-w-4xl px-6 md:px-8">
+                <p className="flex items-center gap-3 text-sm text-foreground/80" aria-live="polite">
                     {online !== null && <Dot up={online} />}
                     {headline}
                 </p>
-                <p className="mt-2 text-center text-xs text-muted-foreground">
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground/80">
                     Ubuntu · Docker Compose · Prometheus · Blackbox Exporter · Tailscale Funnel
                 </p>
                 {data && (
-                    <div className={cn('mt-8 space-y-4', !online && 'opacity-60')}>
-                        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    <div className={cn('mt-8 transition-opacity duration-500', !online && 'opacity-60')}>
+                        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
                             <Stat label="Server uptime" value={formatUptime(data.host.uptimeSeconds)} />
                             <Stat label="CPU · 24h" value={`${data.host.cpu.percent}%`} history={data.host.cpu.history} />
                             <Stat label="Memory · 24h" value={`${data.host.memory.percent}%`} history={data.host.memory.history} />
                             <Stat label="Disk · 24h" value={`${data.host.disk.percent}%`} history={data.host.disk.history} />
                         </div>
-                        {data.services.map((service) => (
-                            <Service key={service.name} service={service} online={online} />
-                        ))}
+                        <ul className="mt-8 divide-y divide-white/10 border-t border-white/10">
+                            {data.services.map((service) => (
+                                <Service key={service.name} service={service} online={online} />
+                            ))}
+                        </ul>
                     </div>
                 )}
             </Reveal>
