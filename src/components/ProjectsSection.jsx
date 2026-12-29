@@ -66,7 +66,7 @@ export const projects = [
     },
     {
         slug: 'portfolio-page',
-        summary: 'This site: React and Vite with a 3D keyboard, a fluid cursor and a terminal you can peel open.',
+        summary: 'This site: React and Vite with a live homelab dashboard, an animated heatmap background and a terminal you can peel open.',
         title: 'Portfolio Page',
         description:
             'Responsive personal site presenting experience, selected projects, publications and awards.',
@@ -78,7 +78,7 @@ export const projects = [
 
 const ProjectsSection = () => {
     return (
-        <Section id="projects" title="Projects" keyboard="aside">
+        <Section id="projects" title="Projects">
             <ul className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-4 px-6 md:grid-cols-2 md:px-8">
                 {projects.map((project, index) => {
                     const [name, tagline] = project.title.split(' — ');

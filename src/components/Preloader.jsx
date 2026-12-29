@@ -11,7 +11,7 @@ export const usePreloader = () => useContext(PreloaderContext);
 const LOADING_TIME = 2.5;
 const ease = [0.76, 0, 0.24, 1];
 
-/** Full-screen splash that masks the 3D scene while it loads, then curls away. */
+/** Full-screen splash with a counter that curls away. */
 const Loader = () => {
     const { loadingPercent } = usePreloader();
     const [size, setSize] = useState({ width: 0, height: 0 });
@@ -49,7 +49,7 @@ const Loader = () => {
 };
 
 const Preloader = ({ children }) => {
-    const { disable3D, ready } = usePerfProfile();
+    const { lowMotion, ready } = usePerfProfile();
     const [isLoading, setIsLoading] = useState(true);
     const [loadingPercent, setLoadingPercent] = useState(0);
     const tween = useRef(null);
@@ -61,10 +61,10 @@ const Preloader = ({ children }) => {
         setIsLoading(false);
     }, []);
 
-    // Nothing to wait for when the 3D scene is skipped.
+    // No splash for reduced motion or Data Saver.
     useEffect(() => {
-        if (ready && disable3D) bypassLoading();
-    }, [ready, disable3D, bypassLoading]);
+        if (ready && lowMotion) bypassLoading();
+    }, [ready, lowMotion, bypassLoading]);
 
     useEffect(() => {
         tween.current = gsap.to(progress.current, {

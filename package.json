@@ -13,10 +13,8 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@chibi3d/runtime": "^0.5.0",
     "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fontsource/unbounded": "^5.3.0",
-    "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
     "lenis": "^1.3.28",
@@ -26,8 +24,7 @@
     "react-icons": "^5.6.0",
     "react-router-dom": "^7.7.1",
     "tailwind-merge": "^3.7.1",
-    "tailwindcss-animate": "^1.0.7",
-    "three": "^0.185.1"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",

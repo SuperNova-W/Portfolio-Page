@@ -5,7 +5,7 @@ import Terminal from './Terminal';
 
 /**
  * Full-screen terminal shown at /terminal, on top of the home page so closing
- * it doesn't reload the 3D scene. Opened with the nav button or Ctrl/⌘ + `.
+ * it doesn't reload the page. Opened with the nav button or Ctrl/⌘ + `.
  */
 export default function TerminalOverlay() {
     const navigate = useNavigate();

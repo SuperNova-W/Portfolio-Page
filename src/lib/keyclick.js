@@ -1,6 +1,6 @@
 /**
- * Mechanical-keyboard sounds for the terminal, built from the same keycap
- * samples the 3D keyboard uses. Every stroke is varied a little (pitch,
+ * Mechanical-keyboard sounds for the terminal, built from recorded keycap
+ * samples. Every stroke is varied a little (pitch,
  * level, timing) so it reads as a person typing, not a loop.
  */
 

@@ -58,27 +58,6 @@
 }
 
 @layer utilities {
-    /* Content sits above the fixed 3D canvas but lets the pointer through to it
-       everywhere except on actual text, links and cards. */
-    .canvas-overlay-mode {
-        pointer-events: none;
-    }
-
-    .canvas-overlay-mode a,
-    .canvas-overlay-mode button,
-    .canvas-overlay-mode p,
-    .canvas-overlay-mode h1,
-    .canvas-overlay-mode h2,
-    .canvas-overlay-mode h3,
-    .canvas-overlay-mode h4,
-    .canvas-overlay-mode li,
-    .canvas-overlay-mode span,
-    .canvas-overlay-mode svg,
-    .canvas-overlay-mode img,
-    .canvas-overlay-mode .pointer-events-auto {
-        pointer-events: auto;
-    }
-
     .text-outline {
         -webkit-text-stroke: 1px hsl(var(--foreground) / 0.35);
     }

@@ -49,7 +49,7 @@ export const education = [
 ];
 
 const EducationSection = () => (
-    <Section id="education" title="Education" keyboard="aside">
+    <Section id="education" title="Education">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-8">
             {education.map((edu) => (
                 <Reveal key={`${edu.school}-${edu.duration}`}>

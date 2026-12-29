@@ -21,7 +21,7 @@ const icons = { Email: HiOutlineMail, LinkedIn: FaLinkedin, GitHub: FaGithub };
 
 const ContactSection = () => {
     return (
-        <Section id="contact" title="Contact" keyboard="aside">
+        <Section id="contact" title="Contact">
             <div className="mx-auto grid w-full max-w-4xl grid-cols-1 px-6 md:px-8">
                 <Reveal>
                     <div>

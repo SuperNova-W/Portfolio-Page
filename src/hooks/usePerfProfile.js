@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 /**
- * How much eye-candy to run. Reduced motion or Data Saver drops the 3D scene,
+ * How much eye-candy to run. Reduced motion or Data Saver drops the splash,
  * particles and the custom cursor; small screens just scale quality down.
  */
 export function usePerfProfile() {
@@ -32,7 +32,7 @@ export function usePerfProfile() {
             ready,
             isMobile,
             reducedMotion,
-            disable3D: reducedMotion || saveData,
+            lowMotion: reducedMotion || saveData,
             particleCount: reducedMotion ? 0 : isMobile ? 30 : 100,
             maxDpr: isMobile ? 1.5 : 2,
         };

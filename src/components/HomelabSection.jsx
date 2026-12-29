@@ -196,7 +196,7 @@ const HomelabSection = () => {
     }
 
     return (
-        <Section id="homelab" title="Homelab" keyboard="aside">
+        <Section id="homelab" title="Homelab">
             <Reveal className="mx-auto w-full max-w-4xl px-6 md:px-8">
                 <p className="flex items-center gap-3 text-sm text-foreground/80" aria-live="polite">
                     {online !== null && <Dot up={online} />}

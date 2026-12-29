@@ -2,7 +2,7 @@ import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { cn } from '../lib/cn';
 
-/** Glassy card that sits over the 3D scene. */
+/** Glassy card that sits over the background. */
 export const Card = ({ className, children, ...props }) => (
     <div
         className={cn(

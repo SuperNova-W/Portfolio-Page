@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 import Preloader, { usePreloader } from '../components/Preloader';
 import SmoothScroll from '../components/SmoothScroll';
-import AnimatedBackground from '../components/AnimatedBackground';
+import GridBackground from '../components/fx/GridBackground';
 import { useLocation } from 'react-router-dom';
 import TerminalOverlay from '../components/terminal/TerminalOverlay';
 import TerminalShortcut from '../components/terminal/TerminalShortcut';
@@ -34,13 +34,14 @@ function Home() {
     return (
         <Preloader>
             <SmoothScroll enabled={ready && !reducedMotion} />
+            {/* Half strength, so small grey text stays readable as the bar passes. */}
+            <GridBackground amp={0.5} />
             <TerminalShortcut />
             <TerminalCorner />
             {terminalOpen && <TerminalOverlay />}
             <DetailOverlay />
-            <AnimatedBackground />
             <Navigation delay={0.4} />
-            <main className="canvas-overlay-mode relative">
+            <main className="relative">
                 <HeroSection />
                 <EducationSection />
                 <ExperienceSection />

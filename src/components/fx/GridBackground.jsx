@@ -124,9 +124,12 @@ const GridBackground = ({ amp = 1 }) => {
             const dpr = Math.min(window.devicePixelRatio || 1, cssW < 768 ? 1 : 1.5);
             const w = Math.floor(cssW * dpr);
             const h = Math.floor(cssH * dpr);
-            if (canvas.width === w && canvas.height === h) return;
-            canvas.width = w;
-            canvas.height = h;
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+            }
+            // Always set these: a remount on the same canvas has a new program with
+            // empty uniforms, and a zero cell size breaks the shader.
             gl.viewport(0, 0, w, h);
             gl.uniform2f(u.res, w, h);
             gl.uniform1f(u.cell, (cssW < 640 ? CELL_MOBILE : CELL_DESKTOP) * dpr);

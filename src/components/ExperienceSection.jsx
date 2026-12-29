@@ -128,7 +128,7 @@ export const shortCompany = (company) => company.split(' — ')[0];
 
 const ExperienceSection = () => {
     return (
-        <Section id="experience" title="Experience" keyboard="aside">
+        <Section id="experience" title="Experience">
             <ol className="mx-auto w-full max-w-4xl px-6 md:px-8">
                 {experiences.map((exp, index) => {
                     const ongoing = exp.duration.endsWith('Present');

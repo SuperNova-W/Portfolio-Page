@@ -5,10 +5,9 @@ import { cn } from '../lib/cn';
 
 /**
  * A page section with a big display heading. It scales and fades in as it
- * enters the viewport and back out as it leaves. `keyboard` tells the 3D
- * keyboard which pose to take while this section is on screen.
+ * enters the viewport and back out as it leaves.
  */
-const Section = ({ id, title, keyboard, className, headerClassName, children }) => {
+const Section = ({ id, title, className, children }) => {
     const reduce = useReducedMotion();
     const ref = useRef(null);
     const { scrollYProgress: enter } = useScroll({ target: ref, offset: ['start end', 'start 0.55'] });
@@ -18,10 +17,10 @@ const Section = ({ id, title, keyboard, className, headerClassName, children }) 
     const opacity = useTransform(() => Math.min(opacityIn.get(), opacityOut.get()));
 
     return (
-        <section id={id} ref={ref} data-keyboard={keyboard} className={cn('relative scroll-mt-20 py-14 md:py-20', className)}>
+        <section id={id} ref={ref} className={cn('relative scroll-mt-20 py-14 md:py-20', className)}>
             <motion.div style={reduce ? undefined : { opacity }} className="h-full w-full">
                 {title && (
-                    <a href={`#${id}`} className={cn('mx-auto mb-8 block w-full max-w-4xl px-6 md:mb-10 md:px-8', headerClassName)}>
+                    <a href={`#${id}`} className="mx-auto mb-8 block w-full max-w-4xl px-6 md:mb-10 md:px-8">
                         <BoxReveal width="100%">
                             <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-4xl">{title}</h2>
                         </BoxReveal>

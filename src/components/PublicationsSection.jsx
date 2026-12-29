@@ -35,7 +35,7 @@ export const publications = [
 
 const PublicationsSection = () => {
     return (
-        <Section id="publications" title="Publications" keyboard="aside">
+        <Section id="publications" title="Publications">
             <div className="mx-auto flex w-full max-w-4xl flex-col divide-y divide-white/10 px-6 md:px-8">
                 {publications.map((publication, index) => (
                     <Reveal key={publication.title} delay={index * 0.08}>

@@ -25,7 +25,7 @@ export const hackathons = [
 ];
 
 const CertificationsSection = () => (
-    <Section id="awards" title="Awards" keyboard="aside">
+    <Section id="awards" title="Awards">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-8">
             <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
                 {certifications.map((c) => (
