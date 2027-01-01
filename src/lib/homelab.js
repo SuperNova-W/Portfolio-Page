@@ -1,4 +1,4 @@
-export const STATUS_URL = import.meta.env.VITE_STATUS_URL || 'https://yash-server.tailb73983.ts.net/status';
+export const STATUS_URL = import.meta.env.VITE_STATUS_URL || 'https://yash-homelab.tailb73983.ts.net/status';
 export const DETAILS_URL = STATUS_URL.replace(/\/status$/, '/details');
 
 export const has = (value) => value !== null && value !== undefined;
