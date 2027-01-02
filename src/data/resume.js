@@ -5,7 +5,7 @@ export const GREETING = "Hi, I'm Yashwant Ponnaganti";
 export const SUMMARY =
     'CS & Applied Math at UMD. I build backend systems, data pipelines and ML that run fast in production.';
 
-export const CREDENTIALS = 'GPA 3.92 · 5x Hackathon Winner · 2x IEEE Publications';
+export const CREDENTIALS = '5x Hackathon Winner · 2x IEEE Publications';
 
 export const education = [
     {

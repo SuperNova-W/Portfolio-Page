@@ -10,17 +10,15 @@ const hash = (x, y) => {
     return n - Math.floor(n);
 };
 
-/** Flickering cells, brighter around a bar that sweeps from left to right. */
+/** Flickering cells, mostly dark with a few bright ones spread evenly. */
 const draw = (ctx, w, h, time) => {
     ctx.fillStyle = '#000028';
     ctx.fillRect(0, 0, w, h);
     const [cols, rows] = [Math.ceil(w / CELL), Math.ceil(h / CELL)];
-    const bar = ((time * 0.07) % 1.5) - 0.25;
     for (let r = 0; r < rows; r++)
         for (let c = 0; c < cols; c++) {
-            const near = Math.max(0, 1 - Math.abs(c / cols - bar) / 0.24);
-            const flicker = hash(c + Math.floor(time * 0.8 + hash(c, r) * 9) * 7, r);
-            ctx.fillStyle = HEAT[Math.min(4, Math.floor(flicker * 1.7 + near * flicker * 3.6))];
+            const flicker = hash(c + Math.floor(time * 0.4 + hash(c, r) * 9) * 7, r);
+            ctx.fillStyle = HEAT[Math.floor(flicker ** 3 * 4.1)];
             ctx.fillRect(c * CELL, r * CELL, CELL - 1, CELL - 1);
         }
 };
