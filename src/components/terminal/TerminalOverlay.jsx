@@ -47,11 +47,10 @@ export default function TerminalOverlay() {
 
     return (
         <div
-            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Portfolio terminal"
-            className={`fixed inset-0 z-[2100] bg-[#0a0a0b] transition-all duration-300 ${
+            className={`terminal-ui fixed inset-0 z-[2100] bg-[#0a0a0b] transition-all duration-300 ${
                 exiting ? 'scale-[0.98] opacity-0' : 'scale-100 opacity-100'
             }`}
         >

@@ -1,10 +1,4 @@
-import { education } from '../EducationSection';
-import { experiences } from '../ExperienceSection';
-import { projects } from '../ProjectsSection';
-import { skills } from '../SkillsSection';
-import { publications } from '../PublicationsSection';
-import { certifications, hackathons } from '../CertificationsSection';
-import { contacts } from '../ContactSection';
+import { certifications, contacts, education, experiences, hackathons, projects, publications, skills } from '../../data/resume';
 import { isMuted, setMuted } from '../../lib/keyclick';
 
 /**
@@ -508,7 +502,7 @@ const COMMANDS = {
             const info = [
                 [null, 'visitor@yashwant'],
                 [null, '----------------'],
-                ['OS', 'PortfolioOS (dark mode only)'],
+                ['OS', 'PortfolioOS'],
                 ['Host', 'University of Maryland, College Park'],
                 ['Uptime', uptime()],
                 ['Shell', 'zsh (read-only)'],
@@ -581,7 +575,7 @@ const COMMANDS = {
     /* ---- hidden ---- */
     theme: {
         hidden: true,
-        run: () => [{ type: 'system', text: 'Dark mode is the only mode here. 🌙' }],
+        run: () => [{ type: 'system', text: 'Dark mode is only in here. The page outside is grey.' }],
     },
     uname: { hidden: true, run: () => [{ type: 'response', text: 'PortfolioOS 1.0.0 yashwant arm64' }] },
     sudo: {

@@ -1,66 +1,121 @@
-import React, { useEffect } from 'react';
-
-import Preloader, { usePreloader } from '../components/Preloader';
-import SmoothScroll from '../components/SmoothScroll';
-import GridBackground from '../components/fx/GridBackground';
-import { useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import profilePicture from '../assets/profilePicture.jpeg';
+import Layout, { Box, Rows } from '../components/Layout';
+import HomelabStatus from '../components/homelab/HomelabStatus';
+import PagePeel from '../components/terminal/PagePeel';
 import TerminalOverlay from '../components/terminal/TerminalOverlay';
 import TerminalShortcut from '../components/terminal/TerminalShortcut';
-import PagePeel from '../components/terminal/PagePeel';
-import DetailOverlay from '../components/DetailOverlay';
-import Navigation from '../components/Navigation';
-import HeroSection from '../components/HeroSection';
-import EducationSection from '../components/EducationSection';
-import ExperienceSection from '../components/ExperienceSection';
-import ProjectsSection from '../components/ProjectsSection';
-import HomelabSection from '../components/HomelabSection';
-import SkillsSection from '../components/SkillsSection';
-import PublicationsSection from '../components/PublicationsSection';
-import CertificationsSection from '../components/CertificationsSection';
-import ContactSection from '../components/ContactSection';
-import Footer from '../components/Footer';
-import { usePerfProfile } from '../hooks/usePerfProfile';
+import {
+    SUMMARY, certifications, contacts, education, experiences,
+    hackathons, projects, publications, shortCompany, skills,
+} from '../data/resume';
 
-function Home() {
-    const { ready, reducedMotion } = usePerfProfile();
-    const { pathname, state } = useLocation();
-    const terminalOpen = pathname === '/terminal';
-
-    // Coming back from the homelab pages lands on the section you left from.
-    useEffect(() => {
-        if (state?.section) document.getElementById(state.section)?.scrollIntoView();
-    }, [state?.section]);
-
+const Home = () => {
+    const terminalOpen = useLocation().pathname === '/terminal';
     return (
-        <Preloader>
-            <SmoothScroll enabled={ready && !reducedMotion} />
-            {/* Half strength, so small grey text stays readable as the bar passes. */}
-            <GridBackground amp={0.5} />
+        <>
             <TerminalShortcut />
-            <TerminalCorner />
+            <PagePeel />
             {terminalOpen && <TerminalOverlay />}
-            <DetailOverlay />
-            <Navigation delay={0.4} />
-            <main className="relative">
-                <HeroSection />
-                <EducationSection />
-                <ExperienceSection />
-                <ProjectsSection />
-                <HomelabSection />
-                <SkillsSection />
-                <PublicationsSection />
-                <CertificationsSection />
-                <ContactSection />
-            </main>
-            <Footer />
-        </Preloader>
-    );
-}
 
-/** The folded bottom-left corner that opens the terminal. Waits for the preloader. */
-function TerminalCorner() {
-    const { isLoading } = usePreloader();
-    return <PagePeel hidden={isLoading} />;
-}
+            <Layout home>
+                <Box id="about" title="About">
+                    <img className="photo" src={profilePicture} alt="Yashwant Ponnaganti" width="96" height="96" />
+                    <p className="lead">{SUMMARY}</p>
+                    <p className="links">
+                        {contacts.map(({ label, href }) => <React.Fragment key={label}><a href={href}>{label}</a><span className="sep"> | </span></React.Fragment>)}
+                        <Link to="/terminal">Terminal</Link>
+                    </p>
+                </Box>
+
+                <Box id="education" title="Education">
+                    {education.map((edu) => (
+                        <React.Fragment key={edu.school}>
+                            <h3>{edu.degree}</h3>
+                            <p>
+                                {edu.school}, {edu.location}<br />
+                                <i>{edu.duration}</i>
+                            </p>
+                            <Rows rows={[
+                                ...edu.stats.map((stat) => [stat.label, stat.value]),
+                                ...edu.coursework.map(({ group, items }) => [group, items.join(', ')]),
+                            ]} />
+                        </React.Fragment>
+                    ))}
+                </Box>
+
+                <Box id="experience" title="Experience">
+                    <table className="sheet">
+                        <tbody>
+                            {experiences.map((exp) => (
+                                <tr key={exp.slug}>
+                                    <th scope="row">{exp.duration}</th>
+                                    <td>
+                                        <b><Link to={`/experience/${exp.slug}`}>{exp.title}</Link></b><br />
+                                        <i>{shortCompany(exp.company)}</i>
+                                        <p>{exp.summary}</p>
+                                        <small>{exp.technologies.join(', ')}</small>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </Box>
+
+                <Box id="projects" title="Projects">
+                    <dl className="projects">
+                        {projects.map((project) => (
+                            <div key={project.slug}>
+                                <dt>
+                                    <b><Link to={`/projects/${project.slug}`}>{project.title}</Link></b>
+                                </dt>
+                                <dd>
+                                    {project.award && <><i>{project.award}</i><br /></>}
+                                    {project.summary}<br />
+                                    <small>{project.technologies.join(', ')}</small>
+                                </dd>
+                            </div>
+                        ))}
+                    </dl>
+                </Box>
+
+                <Box id="homelab" title="Homelab">
+                    <HomelabStatus />
+                </Box>
+
+                <Box id="skills" title="Skills">
+                    <Rows rows={skills.map((skill) => [skill.label, skill.items.join(', ')])} />
+                </Box>
+
+                <Box id="publications" title="Publications">
+                    <ol>
+                        {publications.map((publication) => (
+                            <li key={publication.title}>
+                                <b>{publication.link ? <a href={publication.link}>{publication.title}</a> : publication.title}</b><br />
+                                {publication.authors}. <i>{publication.venue}</i>, {publication.year}.
+                                <p>{publication.description}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </Box>
+
+                <Box id="awards" title="Awards">
+                    <ul>
+                        {certifications.map((c) => (
+                            <li key={c.title}><b>{c.title}</b> ({c.issuer})</li>
+                        ))}
+                    </ul>
+                    <p>Hackathon wins:</p>
+                    <ul>{hackathons.map((win) => <li key={win}>{win}</li>)}</ul>
+                </Box>
+
+                <Box id="contact" title="Contact">
+                    <Rows rows={contacts.map(({ label, text, href }) => [label, <a href={href}>{text}</a>])} />
+                </Box>
+            </Layout>
+        </>
+    );
+};
 
 export default Home;

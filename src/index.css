@@ -1,90 +1,88 @@
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource/unbounded/500.css';
-@import '@fontsource/unbounded/700.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Structure: a fixed-width page made of titled boxes. Colours and bevels are in theme.css ---- */
 @layer base {
-    :root {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
-        --primary: 210 40% 98%;
-        --primary-foreground: 222 47% 11%;
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212 27% 84%;
-        --radius: 0.5rem;
-        color-scheme: dark;
-    }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 13px/1.55 var(--font); overflow-wrap: break-word; }
+}
+.site { box-sizing: border-box; max-width: 800px; margin: 0 auto; padding: 16px 10px 72px; }
+.site *, .site *::before { box-sizing: border-box; }
+.site a { color: var(--link); }
+.site a:visited { color: var(--visited); }
+.site a:hover { color: var(--hover); }
+.site h1 { margin: 0; font-size: 24px; line-height: 1.2; text-wrap: balance; }
+.site h3 { margin: 0 0 4px; font-size: 15px; }
+.site p { margin: 0 0 10px; }
+.site ul, .site ol { margin: 0 0 10px; padding-left: 20px; }
+.site li { margin-bottom: 5px; }
+.site small { font-size: 12px; color: var(--soft); }
+.banner .name { margin: 0; font-size: 20px; font-weight: bold; }
+.site .banner .name a { color: inherit; text-decoration: none; }
+.banner p { margin: 4px 0 0; }
+.menu ul { margin: 0; padding: 0; list-style: none; }
+.site .menu li { margin: 0; }
+.site .menu a { display: block; text-decoration: none; }
+.box { margin-bottom: 14px; scroll-margin-top: 8px; }
+.box h2 { margin: 0; font-size: 13px; line-height: 1.3; }
+.site .box h2 a { color: inherit; }
+.pad { padding: 14px; }
+.pad > :last-child { margin-bottom: 0; }
+.pad::after { content: ''; display: block; clear: both; }
+.photo { float: left; margin: 0 16px 4px 0; }
+.site .lead { font-size: 15px; }
+.crumbs { padding: 0 2px; }
+.site footer { padding-top: 6px; text-align: center; }
+.sheet { width: 100%; margin-bottom: 14px; border-collapse: collapse; }
+.sheet :is(td, th) { padding: 7px 9px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.sheet th { background: var(--label); font-weight: bold; }
+.sheet th[scope='row'] { width: 24%; }
+.sheet td p { margin: 6px 0; }
+.sheet td[align='right'] { text-align: right; }
+.sheet caption { padding-bottom: 5px; font-weight: bold; text-align: left; }
+.stats th[scope='row'] { width: 32%; }
+.stats .num { width: 24%; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px 22px; margin: 0; }
+.projects dd { margin: 3px 0 0; }
+.num { font-variant-numeric: tabular-nums; }
+.days td { padding: 0; }
 
-    * {
-        @apply border-border;
-    }
+/* Status light, like the little ball images people used as bullets. */
+.ball { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; background: radial-gradient(circle at 35% 30%, #fff, #0a0 45%, #040); }
+.ball.down { background: radial-gradient(circle at 35% 30%, #fff, #d00 45%, #400); }
 
-    html {
-        font-weight: 500;
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-    }
-
-    body {
-        @apply bg-background text-foreground font-sans antialiased;
-        min-width: 320px;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: Unbounded, sans-serif;
-    }
-
-    ::selection {
-        background: hsl(var(--foreground));
-        color: hsl(var(--background));
-    }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); column-gap: 20px; }
+/* Shared rows, so charts side by side line up even when one legend wraps. */
+.chart { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; margin: 0 0 20px; }
+.plot { position: relative; margin: 6px 0; background: var(--plot); border: 1px solid var(--line); }
+.plot svg { display: block; touch-action: pan-y; }
+.plot svg text { font: 11px var(--font); fill: var(--soft); }
+.tip { position: absolute; top: 4px; padding: 3px 7px; border: 1px solid #000; background: #ffffe1; color: #000; font-size: 12px; white-space: nowrap; pointer-events: none; }
+.site button { padding: 3px 10px; font: 12px var(--font); cursor: pointer; }
+.site button[aria-pressed='true'] { font-weight: bold; }
+@media (max-width: 600px) {
+    body { font-size: 15px; }
+    .site small, .tip { font-size: 13px; }
+    .site .lead { font-size: 16px; }
+    .box h2 { font-size: 15px; }
+    .site button { padding: 6px 10px; font-size: 14px; }
+    .sheet th[scope='row'] { width: 32%; }
+    .wide { display: none; }
 }
 
-@layer utilities {
-    .text-outline {
-        -webkit-text-stroke: 1px hsl(var(--foreground) / 0.35);
+@layer base {
+    /* Tailwind's reset, limited to the terminal so the page keeps its browser defaults. */
+    .terminal-ui, .terminal-ui * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0 solid;
     }
-}
-
-/* Grid background: pinned to the large viewport so mobile URL-bar collapse
-   doesn't resize the WebGL buffer mid-scroll. */
-.grid-canvas {
-    height: 100vh;
-    height: 100lvh;
-}
-
-/* Gradient blobs (ported from anhdtran-portfolio). */
-@keyframes blob {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(20px, -30px) scale(1.1); }
-    50% { transform: translate(-20px, 20px) scale(0.9); }
-    75% { transform: translate(30px, 10px) scale(1.05); }
-}
-.animate-blob {
-    animation: blob 20s infinite ease-in-out;
-    will-change: transform;
-}
-.animate-blob-delay-2 { animation-delay: 2s; }
-.animate-blob-delay-4 { animation-delay: 4s; }
-@media (prefers-reduced-motion: reduce) {
-    .animate-blob { animation: none; }
+    .terminal-ui { line-height: 1.5; text-align: left; }
+    :where(.terminal-ui) :is(button, input) { background: transparent; color: inherit; font: inherit; }
+    :where(.terminal-ui) svg { display: block; }
+    :where(.terminal-ui) a, :where(.terminal-ui) a:visited { color: inherit; }
 }
 
 /* Page peel: the blinking cursor of the terminal printed under the corner. */
@@ -92,51 +90,13 @@
     0%, 49% { opacity: 1; }
     50%, 100% { opacity: 0; }
 }
-.peel-cursor {
-    animation: peelBlink 1.06s step-end infinite;
-}
-
-/* Preloader: curtain with a curved bottom edge that lifts off the page. */
-.preloader {
-    position: fixed;
-    inset-inline: 0;
-    height: 100dvh;
-    width: 100vw;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding-inline: 60px;
-    padding-bottom: 30px;
-    z-index: 2000;
-    background-color: hsl(var(--background));
-}
-
-.preloader svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: calc(100% + 300px);
-}
-
-.preloader path {
-    fill: hsl(var(--background));
-}
-
-.preloader p {
-    position: absolute;
-    z-index: 1;
-    color: hsl(var(--foreground));
-    font-size: 72px;
-}
+.peel-cursor { animation: peelBlink 1.06s step-end infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
     }
 }
+main nav { margin-bottom: 10px; }

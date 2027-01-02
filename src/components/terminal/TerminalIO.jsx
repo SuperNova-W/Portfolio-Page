@@ -104,7 +104,7 @@ function Line({ line }) {
 export const TerminalOutput = memo(
     forwardRef(function TerminalOutput({ history }, ref) {
         return (
-            <div ref={ref} data-lenis-prevent className="flex-1 overflow-y-auto px-4 pb-2 pt-4 sm:px-5">
+            <div ref={ref} className="flex-1 overflow-y-auto px-4 pb-2 pt-4 sm:px-5">
                 {history.map((line, i) => (
                     <div key={i} className={`min-h-6 leading-6 ${LINE_TONE[line.type] ?? LINE_TONE.response}`}>
                         <Line line={line} />

@@ -1,0 +1,45 @@
+/* ---- Around 1997: hard grey bevels, pixel lettering, black bar on top ---- */
+:root {
+    color-scheme: light;
+    --font: Verdana, Geneva, Tahoma, sans-serif;
+    --pixel: VT323, 'Courier New', monospace;
+    --page: #000050; /* shows only until the heatmap is painted */
+    --ink: #000; --soft: #444; --link: #0000cc; --visited: #551a8b; --hover: #cc0000;
+    --line: #808080; --label: transparent;
+    --plot: #fff; --rule: #eee; --axis: #999; --c1: #1a3fd0; --c2: #0a8a5a; --c3: #c85a00; --none: #ddd;
+    --raised: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080;
+    --sunken: #808080 #dfdfdf #dfdfdf #808080;
+}
+/* The :root prefix lets these win over the structure rules in index.css. */
+:root .site { max-width: 860px; margin-top: 60px; margin-bottom: 64px; padding: 10px; border: 1px solid #000; background: #c0c0c0; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, inset 2px 2px 0 #dfdfdf; }
+:root .menu { position: fixed; z-index: 10; inset: 0 0 auto; border-bottom: 2px solid #808080; background: #000; }
+:root .menu ul { display: flex; justify-content: space-between; max-width: 860px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+:root .menu a { padding: 9px 9px 8px; color: #fff; font: 21px/1.2 var(--pixel); white-space: nowrap; }
+:root .menu a:hover { background: #0000a8; color: #ffff55; }
+:root .banner { margin-bottom: 10px; }
+:root .home .banner { padding: 26px 24px 22px; border: 1px solid #000; background: #d4d0c8; box-shadow: var(--raised); }
+:root .home .banner p { margin-top: 10px; font-size: 14px; }
+:root .banner h1 { font: 66px/0.95 var(--pixel); }
+:root .banner .name { font: 40px/1 var(--pixel); }
+:root .banner .name a:hover { text-decoration: underline; }
+:root .box { margin-bottom: 12px; border: 1px solid #000; background: #fff; scroll-margin-top: 58px; }
+:root .box h2 { padding: 3px 10px 4px; border-bottom: 1px solid #000; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: 25px/1.15 var(--pixel); }
+:root .pad { padding: 12px; }
+:root .site .lead { font-size: 15px; line-height: 1.5; }
+:root .photo { border: 2px solid; border-color: var(--sunken); image-rendering: pixelated; }
+:root .plot { border: 2px solid; border-color: var(--sunken); }
+:root .sheet :is(td, th) { padding: 6px 8px; }
+:root .sheet tr:nth-child(odd) > * { background: #e6e6e6; }
+:root .links .sep { display: none; }
+:root .site .links a, :root .site button { display: inline-block; margin: 0 5px 5px 0; padding: 6px 14px; border: 1px solid #000; background: #c0c0c0; box-shadow: var(--raised); color: #000; font: 20px/1.1 var(--pixel); text-decoration: none; }
+:root .site .links a:active, :root .site button:active { box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; }
+:root .site .links a:first-child, :root .site button[aria-pressed='true'] { background: #0000a8; box-shadow: inset 1px 1px 0 #7b7bff, inset -1px -1px 0 #000050; color: #fff; }
+:root .site button[aria-pressed='true'] { border-color: #0050a8 #0050a8 #003a7c; }
+:root .site footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid #808080; box-shadow: inset 0 1px 0 #fff; }
+
+@media (max-width: 600px) {
+    :root body { font-size: 14px; }
+    :root .site { margin: 50px 4px 72px; padding: 6px; }
+    :root .home .banner { padding: 18px 14px; }
+    :root .banner h1 { font-size: 46px; }
+}

@@ -1,10 +1,10 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { has, latest, show } from '../../lib/homelab';
 
-// Checked for color blindness and contrast against the page background.
-const COLORS = ['#3987e5', '#199e70', '#c98500'];
+// Checked for color blindness and contrast against the plot background of each theme.
+const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)'];
 const HEIGHT = 168;
-const PAD = { top: 10, bottom: 24, left: 60 };
+const PAD = { top: 10, bottom: 24, left: 62, right: 10 };
 const INTERVALS = 4;
 
 const digits = (value) => Number(value.toPrecision(3)).toExponential().split('e')[0];
@@ -42,14 +42,12 @@ const segments = (values) => {
 };
 
 const Table = ({ title, series, times, format, formatTime }) => (
-    <div className="mt-2 overflow-auto" style={{ height: HEIGHT }} tabIndex={0} role="region" aria-label={`${title}, table`}>
-        <table className="w-full text-left text-xs tabular-nums">
-            <thead className="sticky top-0 bg-background text-muted-foreground">
+    <div style={{ height: HEIGHT, overflow: 'auto' }} tabIndex={0} role="region" aria-label={`${title}, table`}>
+        <table className="sheet num">
+            <thead>
                 <tr>
-                    <th className="py-1 pr-3 font-medium">Time</th>
-                    {series.map((s) => (
-                        <th key={s.label} className="py-1 pr-3 font-medium">{s.label}</th>
-                    ))}
+                    <th>Time</th>
+                    {series.map((s) => <th key={s.label}>{s.label}</th>)}
                 </tr>
             </thead>
             <tbody>
@@ -58,17 +56,17 @@ const Table = ({ title, series, times, format, formatTime }) => (
                     .filter(([, i]) => series.some((s) => has(s.values[i])))
                     .reverse()
                     .map(([time, i]) => (
-                        <tr key={time} className="border-t border-white/5">
-                            <td className="py-1 pr-3 text-muted-foreground">{formatTime(time)}</td>
-                            {series.map((s) => (
-                                <td key={s.label} className="py-1 pr-3">{show(s.values[i], format)}</td>
-                            ))}
+                        <tr key={time}>
+                            <td>{formatTime(time)}</td>
+                            {series.map((s) => <td key={s.label}>{show(s.values[i], format)}</td>)}
                         </tr>
                     ))}
             </tbody>
         </table>
     </div>
 );
+
+const Key = ({ n }) => <span style={{ display: 'inline-block', width: 12, height: 3, marginRight: 5, verticalAlign: 'middle', background: COLORS[n] }} aria-hidden="true" />;
 
 /**
  * Lines over time, all in one unit. `series` is [{ label, values }], up to three.
@@ -90,7 +88,7 @@ const LineChart = ({ title, note, series, start, step, format, floor = 1, asTabl
 
     const ticks = axisTicks(Math.max(floor, ...shown.flatMap((s) => s.values.filter(has))), format);
     const top = ticks.at(-1);
-    const right = width;
+    const right = width - PAD.right;
     const bottom = HEIGHT - PAD.bottom;
     const x = (i) => PAD.left + (i / (count - 1)) * (right - PAD.left);
     const y = (value) => bottom - (value / top) * (bottom - PAD.top);
@@ -111,31 +109,23 @@ const LineChart = ({ title, note, series, start, step, format, floor = 1, asTabl
     const labels = width < 420 ? 3 : 4;
 
     return (
-        <figure ref={ref} className="min-w-0">
+        <figure className="chart">
             <figcaption>
-                <h3 className="font-sans text-sm text-foreground/90">{title}</h3>
-                <p className="mt-2 flex min-h-4 flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                    {shown.map((s, n) => (
-                        <span key={s.label} className="flex items-center gap-1.5">
-                            <span className="h-0.5 w-3 rounded-full" style={{ background: COLORS[n] }} aria-hidden="true" />
-                            {s.label} <span className="text-foreground">{show(latest(s.values), format)}</span>
-                        </span>
-                    ))}
-                </p>
+                <b>{title}</b><br />
+                {shown.length === 0 && '\u00a0'}
+                {shown.map((s, n) => (
+                    <React.Fragment key={s.label}>
+                        <Key n={n} />{s.label} <b className="num">{show(latest(s.values), format)}</b>{' \u00a0 '}
+                    </React.Fragment>
+                ))}
             </figcaption>
-            {shown.length === 0 && (
-                <p className="mt-2 flex items-center justify-center border-y border-white/5 px-6 text-center text-xs text-muted-foreground/70" style={{ height: HEIGHT }}>
-                    {empty}
-                </p>
-            )}
-            {shown.length > 0 && asTable && <Table {...{ title, series: shown, times, format, formatTime }} />}
-            {shown.length > 0 && !asTable && (
-                <div className="relative mt-2" style={{ height: HEIGHT }}>
-                    {width > 0 && (
+            <div ref={ref} className="plot" style={{ height: HEIGHT }}>
+                {shown.length === 0 && <p align="center" style={{ padding: '48px 16px' }}>{empty}</p>}
+                {shown.length > 0 && asTable && <Table {...{ title, series: shown, times, format, formatTime }} />}
+                {shown.length > 0 && !asTable && width > 0 && (
                         <svg
                             width={width}
                             height={HEIGHT}
-                            className="block touch-pan-y overflow-visible rounded focus-visible:outline focus-visible:outline-1 focus-visible:outline-white/40"
                             role="img"
                             aria-label={`${title}: ${shown.map((s) => `${s.label} ${show(latest(s.values), format)}`).join(', ')}. Use the arrow keys to read values.`}
                             aria-describedby={note ? noteId : undefined}
@@ -148,8 +138,8 @@ const LineChart = ({ title, note, series, start, step, format, floor = 1, asTabl
                         >
                             {ticks.map((tick) => (
                                 <g key={tick}>
-                                    <line x1={PAD.left} x2={right} y1={y(tick)} y2={y(tick)} stroke="currentColor" className={tick ? 'text-white/5' : 'text-white/15'} />
-                                    <text x={0} y={y(tick)} dy="0.32em" className="fill-muted-foreground text-[11px] tabular-nums">
+                                    <line x1={PAD.left} x2={right} y1={y(tick)} y2={y(tick)} style={{ stroke: tick ? 'var(--rule)' : 'var(--axis)' }} />
+                                    <text x={PAD.left - 6} y={y(tick)} dy="0.32em" textAnchor="end" className="num">
                                         {format(tick)}
                                     </text>
                                 </g>
@@ -157,22 +147,22 @@ const LineChart = ({ title, note, series, start, step, format, floor = 1, asTabl
                             {Array.from({ length: labels }, (_, n) => {
                                 const i = Math.round((n / (labels - 1)) * (count - 1));
                                 return (
-                                    <text key={n} x={x(i)} y={HEIGHT - 6} textAnchor={['start', ...Array(labels - 2).fill('middle'), 'end'][n]} className="fill-muted-foreground text-[11px]">
+                                    <text key={n} x={x(i)} y={HEIGHT - 6} textAnchor={['start', ...Array(labels - 2).fill('middle'), 'end'][n]}>
                                         {formatTick(times[i])}
                                     </text>
                                 );
                             })}
-                            {has(active) && <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={bottom} stroke="currentColor" className="text-white/30" />}
+                            {has(active) && <line x1={x(active)} x2={x(active)} y1={PAD.top} y2={bottom} style={{ stroke: 'var(--axis)' }} />}
                             {shown.map((s, n) =>
                                 segments(s.values).map((run) => (
                                     <g key={`${s.label}-${run[0]}`}>
                                         {shown.length === 1 && run.length > 1 && (
-                                            <path d={`${line(s.values, run)}L${x(run.at(-1))},${bottom}L${x(run[0])},${bottom}Z`} fill={COLORS[n]} opacity="0.1" />
+                                            <path d={`${line(s.values, run)}L${x(run.at(-1))},${bottom}L${x(run[0])},${bottom}Z`} style={{ fill: COLORS[n] }} opacity="0.12" />
                                         )}
                                         {run.length > 1 ? (
-                                            <path d={line(s.values, run)} fill="none" stroke={COLORS[n]} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                                            <path d={line(s.values, run)} fill="none" style={{ stroke: COLORS[n] }} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
                                         ) : (
-                                            <circle cx={x(run[0])} cy={y(s.values[run[0]])} r="2.5" fill={COLORS[n]} />
+                                            <circle cx={x(run[0])} cy={y(s.values[run[0]])} r="2.5" style={{ fill: COLORS[n] }} />
                                         )}
                                     </g>
                                 ))
@@ -180,29 +170,21 @@ const LineChart = ({ title, note, series, start, step, format, floor = 1, asTabl
                             {has(active) &&
                                 shown.map((s, n) =>
                                     has(s.values[active]) ? (
-                                        <circle key={s.label} cx={x(active)} cy={y(s.values[active])} r="4" fill={COLORS[n]} strokeWidth="2" className="stroke-background" />
+                                        <circle key={s.label} cx={x(active)} cy={y(s.values[active])} r="4" style={{ fill: COLORS[n], stroke: 'var(--plot)' }} strokeWidth="2" />
                                     ) : null
                                 )}
                         </svg>
-                    )}
-                    {has(active) && (
-                        <div
-                            className="pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-md border border-white/10 bg-[#0b1220] px-3 py-2 text-xs shadow-lg"
-                            style={x(active) > width / 2 ? { right: width - x(active) + 12 } : { left: x(active) + 12 }}
-                        >
-                            <p className="mb-1 text-muted-foreground">{formatTime(times[active])}</p>
-                            {shown.map((s, n) => (
-                                <p key={s.label} className="flex items-center gap-2">
-                                    <span className="h-0.5 w-3 rounded-full" style={{ background: COLORS[n] }} aria-hidden="true" />
-                                    <span className="text-foreground">{show(s.values[active], format)}</span>
-                                    <span className="text-muted-foreground">{s.label}</span>
-                                </p>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            )}
-            {note && <p id={noteId} className="mt-2 text-xs text-muted-foreground/70">{note}</p>}
+                )}
+                {has(active) && !asTable && shown.length > 0 && (
+                    <div className="tip" style={x(active) > width / 2 ? { right: width - x(active) + 10 } : { left: x(active) + 10 }}>
+                        {formatTime(times[active])}
+                        {shown.map((s, n) => (
+                            <div key={s.label}><Key n={n} /><b className="num">{show(s.values[active], format)}</b> {s.label}</div>
+                        ))}
+                    </div>
+                )}
+            </div>
+            {note && <small id={noteId}>{note}</small>}
         </figure>
     );
 };
